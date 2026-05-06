@@ -33,6 +33,7 @@ win32{
         -lFITKInterfaceFlowOF \
         -lFITKInterfaceModel \
         -lFITKInterfaceMeshGen \
+        -lOperatorsGUI \
    
 
 
@@ -54,6 +55,7 @@ win32{
         -lFITKInterfaceFlowOF \
         -lFITKInterfaceModel \
         -lFITKInterfaceMeshGen \
+        -lOperatorsGUI \
      
 
 

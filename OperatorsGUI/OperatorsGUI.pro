@@ -1,6 +1,7 @@
 TEMPLATE    =   lib
 CONFIG      +=  c++11
 CONFIG      +=  qt
+CONFIG      +=  utf8_source
 TARGET      =   OperatorsGUI
 QT          +=  core widgets gui
 DEFINES     +=  OperatorsGUI_API
@@ -12,10 +13,7 @@ include(./OperatorsGUI.pri)
 
 win32{
 
-    INCLUDEPATH    +=  ./   \
-                       ../  \
-                       ../../ \
-                       ../Tools/Win64/SARibbon/include/SARibbon-2.0.1/  \
+    INCLUDEPATH    +=  ./   \n                       ../  \n                       ../../ \n                       ../FITK_Component/FITKGeoCompOCC  \n                       ../Tools/Win64/SARibbon/include/SARibbon-2.0.1/  \n                       ../Tools/Win64/gmsh/include  \n                       ../Tools/Win64/OCC/include  \n
 
     Release:DESTDIR         = ../output/bin
     Release:MOC_DIR         = ../generate/OperatorsGUI/release/moc
@@ -36,7 +34,11 @@ win32{
         -lFITKInterfaceGeometry \
         -lFITKInterfaceFlowOF \
         -lFITKInterfaceModel \
-        -lFITKInterfaceMeshGen
+        -lFITKInterfaceMesh \
+        -lFITKInterfaceMeshGen \
+        -lFITKGeoCompOCC \
+        -L../Tools/Win64/gmsh/lib \
+        -lgmsh
 
     Debug:CONFIG            +=  console
     Debug:DESTDIR         = ../output/bin_d
@@ -58,7 +60,11 @@ win32{
         -lFITKInterfaceGeometry \
         -lFITKInterfaceFlowOF \
         -lFITKInterfaceModel \
-        -lFITKInterfaceMeshGen
+        -lFITKInterfaceMesh \
+        -lFITKInterfaceMeshGen \
+        -lFITKGeoCompOCC \
+        -L../Tools/Win64/gmsh/lib \
+        -lgmsh
 
     message("Windows OperatorsGUI generated")
 }

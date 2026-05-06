@@ -239,6 +239,8 @@
         <file>./icons/BoolCommon.png</file>
 <!-- APPFlowIcon -->
         <file>./icons/icoR_license.svg</file>
+<!-- PostIcon -->
+        <file>./icons/paraview.png</file>
     </qresource>
 </RCC>
 

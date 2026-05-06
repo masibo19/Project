@@ -1,12 +1,14 @@
 HEADERS += \ 
-    $$PWD/OperatorsGUIAPI.h \
-    $$PWD/OpersGUIInterface.h \
-    $$PWD/OperGraphEvent3D.h \
-    $$PWD/OperGraphPreprocess.h \
-    $$PWD/OperModelTreeMouseEvent.h \
-    $$PWD/OperGraphPick.h \
-    $$PWD/OperGraphPickPreview.h \
-    $$PWD/OperToolbarViews.h \
+    $$PWD/OperatorsGUIAPI.h \ 
+    $$PWD/OpersGUIInterface.h \ 
+    $$PWD/OperGraphEvent3D.h \ 
+    $$PWD/OperGraphPreprocess.h \ 
+    $$PWD/OperModelTreeMouseEvent.h \ 
+    $$PWD/OperGraphPick.h \ 
+    $$PWD/OperGraphPickPreview.h \ 
+    $$PWD/OperToolbarViews.h \ 
+    $$PWD/OperGmshSurfaceMesh.h \ 
+    $$PWD/OperGmshSolidMesh.h \ 
     
 SOURCES += \
     $$PWD/OpersGUIInterface.cpp \
@@ -16,6 +18,8 @@ SOURCES += \
     $$PWD/OperGraphPick.cpp \
     $$PWD/OperGraphPickPreview.cpp \
     $$PWD/OperToolbarViews.cpp \
+    $$PWD/OperGmshSurfaceMesh.cpp \
+    $$PWD/OperGmshSolidMesh.cpp \
 
 #FORMS += \
  

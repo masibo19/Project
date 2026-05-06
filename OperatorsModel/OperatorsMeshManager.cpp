@@ -1,4 +1,4 @@
-﻿#include "OperatorsMeshManager.h"
+#include "OperatorsMeshManager.h"
 
 #include "GUIFrame/MainWindow.h"
 #include "GUIFrame/PropertyWidget.h"
@@ -26,6 +26,8 @@
 #include "FITK_Kernel/FITKAppFramework/FITKComponents.h"
 #include "FITK_Interface/FITKInterfaceFlowOF/FITKFlowPhysicsHandlerFactory.h"
 
+#include <QDebug>
+
 namespace ModelOper
 {
     bool OperatorsMeshManager::execGUI()
@@ -42,12 +44,25 @@ namespace ModelOper
             // 获取单例
             auto meshGen = Interface::FITKMeshGenInterface::getInstance();
             auto manager = meshGen->getGeometryMeshSizeManager();
-            // 网格划分
-            auto meshDriver = meshGen->getMesherDriver();
-            if (meshDriver == nullptr) return false;
+            
+            // 获取用户选择的网格生成器
+            QString selectedGenerator = "OpenFOAM"; // 默认使用OpenFOAM
+            if (FITKAPP->getAppSettings()) {
+                QVariant generatorValue = FITKAPP->getAppSettings()->getVarient("MeshGenerator");
+                if (!generatorValue.isNull()) {
+                    selectedGenerator = generatorValue.toString();
+                }
+            }
+            
+            // 根据用户选择获取相应的网格驱动器
+            auto meshDriver = meshGen->getMesherDriver(selectedGenerator);
+            if (meshDriver == nullptr) {
+                qDebug() << "无法获取网格驱动器: " << selectedGenerator;
+                return false;
+            }
 
-            auto regionManager = meshGen->getRegionMeshSizeMgr();
-            auto regionGeoRefManager = meshGen->getRegionGeometryRefineManager();
+            auto regionManager = meshGen->getRegionMeshSizeMgr(selectedGenerator);
+            auto regionGeoRefManager = meshGen->getRegionGeometryRefineManager(selectedGenerator);
             bool runSnappy = false;
             if (regionManager && regionGeoRefManager) {
                 runSnappy = (!(regionManager->getRigonByType(Interface::FITKAbstractRegionMeshSize::RegionType::RigonGeom).isEmpty()))
@@ -109,9 +124,22 @@ namespace ModelOper
     {
         // 获取单例
         auto meshGen = Interface::FITKMeshGenInterface::getInstance();
-        // 读取网格
-        auto meshProcessor = meshGen->getMeshProcessor();
-        if (meshProcessor == nullptr) return;
+        
+        // 获取用户选择的网格生成器
+        QString selectedGenerator = "OpenFOAM"; // 默认使用OpenFOAM
+        if (FITKAPP->getAppSettings()) {
+            QVariant generatorValue = FITKAPP->getAppSettings()->getVarient("MeshGenerator");
+            if (!generatorValue.isNull()) {
+                selectedGenerator = generatorValue.toString();
+            }
+        }
+        
+        // 根据用户选择获取相应的网格处理器
+        auto meshProcessor = meshGen->getMeshProcessor(selectedGenerator);
+        if (meshProcessor == nullptr) {
+            qDebug() << "无法获取网格处理器: " << selectedGenerator;
+            return;
+        }
 
         //工作路径获取
         QString workDir = "";

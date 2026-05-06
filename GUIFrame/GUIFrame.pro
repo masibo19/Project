@@ -30,6 +30,7 @@ win32{
         -lFITKCompMessageWidget \
         -lFITKWidget \
         -lGUIWidget \
+        -lGUICalculateDialog \
         -lFITKRenderWindowVTK \
 
 
@@ -48,6 +49,7 @@ win32{
         -lFITKCompMessageWidget \
         -lFITKWidget \
         -lGUIWidget \
+        -lGUICalculateDialog \
         -lFITKRenderWindowVTK \
 
 Debug:LIBS +=  -L$$PWD/../Tools/Win64/SARibbon/libd/  \                                  

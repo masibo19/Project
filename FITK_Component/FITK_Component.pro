@@ -4,6 +4,7 @@ SUBDIRS += \
     $$PWD/FITKGeoCompOCC \
     $$PWD/FITKRenderWindowVTK \
     $$PWD/FITKMeshGenOF \
+    $$PWD/FITKMeshGenGmsh \
     $$PWD/FITKWidget \
     $$PWD/FITKCompMessageWidget \
     #$$PWD/FITKRenderWindowOCC \

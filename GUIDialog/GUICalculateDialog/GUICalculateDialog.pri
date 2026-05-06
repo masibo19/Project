@@ -18,6 +18,12 @@ HEADERS += \
     $$PWD/InitialCreatePatchDialog.h \
     $$PWD/OperatingConditionWidget.h \
     $$PWD/CalculateDriver.h \
+    $$PWD/SwitchParaViewDialog.h \
+    $$PWD/ParaViewInputInfo.h \
+    $$PWD/ParaViewDriver.h \
+    $$PWD/FlowFieldWidget.h \
+    $$PWD/MeshQualityWidget.h \
+
 
 SOURCES += \
     $$PWD/SetupWidget.cpp \
@@ -38,6 +44,13 @@ SOURCES += \
     $$PWD/InitialCreatePatchDialog.cpp \
     $$PWD/OperatingConditionWidget.cpp \
     $$PWD/CalculateDriver.cpp \
+    $$PWD/SwitchParaViewDialog.cpp \
+    $$PWD/ParaViewInputInfo.cpp \
+    $$PWD/ParaViewDriver.cpp \
+    $$PWD/FlowFieldWidget.cpp \
+    $$PWD/moc_FlowFieldWidget.cpp \
+    $$PWD/MeshQualityWidget.cpp \
+
 
 FORMS += \ 
     $$PWD/SetupWidget.ui \
@@ -55,6 +68,10 @@ FORMS += \
     $$PWD/PostWidget.ui \
     $$PWD/InitialCreatePatchDialog.ui \
     $$PWD/OperatingConditionWidget.ui \
+    $$PWD/SwitchParaViewDialog.ui \
+    $$PWD/FlowFieldWidget.ui \
+    $$PWD/MeshQualityWidget.ui \
+
 
  RESOURCES += \
     $$PWD/../../Resources/Resources.qrc

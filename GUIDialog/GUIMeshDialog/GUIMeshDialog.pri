@@ -1,18 +1,22 @@
 HEADERS += \ 
-    $$PWD/GUIMeshDialogAPI.h \
-    $$PWD/MeshGeoWidget.h \
-    $$PWD/MeshGeoSubWidget.h \
-    $$PWD/MeshBaseWidget.h \
-    $$PWD/MeshBaseTypeWidgetBase.h \
-    $$PWD/MeshBaseTypeBoxWidget.h \
-    $$PWD/MeshBaseTypeCylinderWidget.h \
-    $$PWD/LocalSelectGroupWidget.h \
-    $$PWD/LocalGroupInfoWidget.h \
-    $$PWD/MaterialPointWidget.h \
-    $$PWD/CompMaterialPointWidget.h \
-    $$PWD/LocalGroupDeleteDialog.h \
-    $$PWD/CompBaseBoundary.h \
-    $$PWD/CompBaseBoundaryLineEdit.h \
+    $$PWD/GUIMeshDialogAPI.h \ 
+    $$PWD/MeshGeoWidget.h \ 
+    $$PWD/MeshGeoSubWidget.h \ 
+    $$PWD/MeshBaseWidget.h \ 
+    $$PWD/MeshBaseTypeWidgetBase.h \ 
+    $$PWD/MeshBaseTypeBoxWidget.h \ 
+    $$PWD/MeshBaseTypeCylinderWidget.h \ 
+    $$PWD/LocalSelectGroupWidget.h \ 
+    $$PWD/LocalGroupInfoWidget.h \ 
+    $$PWD/MaterialPointWidget.h \ 
+    $$PWD/CompMaterialPointWidget.h \ 
+    $$PWD/LocalGroupDeleteDialog.h \ 
+    $$PWD/CompBaseBoundary.h \ 
+    $$PWD/CompBaseBoundaryLineEdit.h \ 
+    $$PWD/MeshGeneratorSelectWidget.h \ 
+    $$PWD/GmshSurfaceMeshWidget.h \ 
+    $$PWD/BoundarySetWidget.h \
+    
 
 SOURCES += \
     $$PWD/MeshGeoWidget.cpp \
@@ -28,6 +32,9 @@ SOURCES += \
     $$PWD/LocalGroupDeleteDialog.cpp \
     $$PWD/CompBaseBoundary.cpp \
     $$PWD/CompBaseBoundaryLineEdit.cpp \
+    $$PWD/MeshGeneratorSelectWidget.cpp \
+    $$PWD/GmshSurfaceMeshWidget.cpp \
+    $$PWD/BoundarySetWidget.cpp \
 
 FORMS += \
     $$PWD/MeshGeoWidget.ui \
@@ -40,6 +47,9 @@ FORMS += \
     $$PWD/MaterialPointWidget.ui \
     $$PWD/CompMaterialPointWidget.ui \
     $$PWD/MeshDeleteDialog.ui \
+    $$PWD/MeshGeneratorSelectWidget.ui \
+    $$PWD/GmshSurfaceMeshWidget.ui \
+    $$PWD/BoundarySetWidget.ui \
  
  RESOURCES += \
     $$PWD/../../Resources/Resources.qrc

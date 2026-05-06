@@ -10,6 +10,7 @@ HEADERS += \
     $$PWD/OperatorsMeshManager.h \
     $$PWD/OperatorsMeshLocalManager.h \
     $$PWD/OperatorsMeshPointManager.h \
+    $$PWD/OperatorsMeshGeneratorSelectManager.h \
     $$PWD/OperatorsNew.h \
     $$PWD/OperatorsOpen.h \
     $$PWD/OperatorsSave.h \
@@ -28,6 +29,9 @@ HEADERS += \
     $$PWD/OperatorsLicense.h \
     $$PWD/OperatorsOperCondition.h \
     $$PWD/OperatorsCFDPost.h \
+    $$PWD/OperatorsParaView.h \
+    $$PWD/OperatorsExportGeometry.h \
+    $$PWD/OperatorsFluid.h \
 
 
 SOURCES += \
@@ -41,6 +45,7 @@ SOURCES += \
     $$PWD/OperatorsMeshManager.cpp \
     $$PWD/OperatorsMeshLocalManager.cpp \
     $$PWD/OperatorsMeshPointManager.cpp \
+    $$PWD/OperatorsMeshGeneratorSelectManager.cpp \
     $$PWD/OperatorsNew.cpp \
     $$PWD/OperatorsOpen.cpp \
     $$PWD/OperatorsSave.cpp \
@@ -59,5 +64,9 @@ SOURCES += \
     $$PWD/OperatorsLicense.cpp\
     $$PWD/OperatorsOperCondition.cpp\
     $$PWD/OperatorsCFDPost.cpp\
+    $$PWD/OperatorsParaView.cpp\
+    $$PWD/OperatorsExportGeometry.cpp \
+    $$PWD/OperatorsFluid.cpp \
+
 
 FORMS += \

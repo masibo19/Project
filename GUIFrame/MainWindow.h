@@ -1,4 +1,4 @@
-﻿/**
+/**
  * @file   MainWindow.h
  * @brief  主窗口界面
  * @author YanZhiHui (chanyuantiandao@126.com)
@@ -138,9 +138,11 @@ namespace GUI
         void initHome();
         void initGeometry();
         void initMesh();
+        void initFluid();
         void initSetting();
         void initResult();
         void initHelp();
+		void initpost();
         /**
          * @brief 按钮修改
          * @param[i]  action         按钮对象

@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>GmshSurfaceMeshWidget</class>
+ <widget class="QWidget" name="GmshSurfaceMeshWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>450</width>
+    <height>500</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>曲面网格划分</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_Surface">
+     <property name="title">
+      <string>曲面</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Surface">
+      <item>
+       <widget class="QWidget" name="widget_SurfaceList" native="true">
+        <layout class="QHBoxLayout" name="horizontalLayout_Surface">
+         <item>
+          <widget class="QLabel" name="label_SelectedSurface">
+           <property name="text">
+            <string>已选曲面(0)</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_SelectSurface">
+           <property name="text">
+            <string>选择</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_SelectOptions">
+        <item>
+         <widget class="QCheckBox" name="checkBox_SelectAll">
+          <property name="text">
+           <string>全选</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="checkBox_SelectVisible">
+          <property name="text">
+           <string>选择可见项</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_MeshType">
+     <property name="title">
+      <string>网格类型</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_MeshType">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_MeshType">
+        <item>
+         <widget class="QRadioButton" name="radioButton_Triangle">
+          <property name="text">
+           <string>三角形</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="radioButton_Quad">
+          <property name="text">
+           <string>四边形</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Order">
+        <item>
+         <widget class="QLabel" name="label_Order">
+          <property name="text">
+           <string>阶次：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBox_Order">
+          <item>
+           <property name="text">
+            <string>一阶</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>二阶</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_Parameters">
+     <property name="title">
+      <string>参数</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_Parameters">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_Method">
+        <property name="text">
+         <string>方法：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboBox_Method">
+        <item>
+         <property name="text">
+          <string>Auto</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>MeshSizeFromCurvature</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>MeshSizeFromPoints</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_SizeFactor">
+        <property name="text">
+         <string>尺寸因子：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="doubleSpinBox_SizeFactor">
+        <property name="value">
+         <double>1.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="label_MinSize">
+        <property name="text">
+         <string>最小单元尺寸：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QDoubleSpinBox" name="doubleSpinBox_MinSize">
+        <property name="value">
+         <double>0.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="label_MaxSize">
+        <property name="text">
+         <string>最大单元尺寸：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QDoubleSpinBox" name="doubleSpinBox_MaxSize">
+        <property name="value">
+         <double>100.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="label_SmoothIterations">
+        <property name="text">
+         <string>光滑迭代次数：</string>
+        </property>
+       </widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QSpinBox" name="spinBox_SmoothIterations">
+        <property name="value">
+         <number>20</number>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_Options">
+     <item>
+      <widget class="QCheckBox" name="checkBox_GeometryCleanup">
+       <property name="text">
+        <string>几何清理</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="checkBox_MeshConnectivity">
+       <property name="text">
+        <string>网格连贯</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_Buttons">
+     <item>
+      <widget class="QPushButton" name="pushButton_LocalDensity">
+       <property name="text">
+        <string>局部密度</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_OK">
+       <property name="text">
+        <string>OK</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_Cancel">
+       <property name="text">
+        <string>Cancel</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>pushButton_OK</sender>
+   <signal>clicked()</signal>
+   <receiver>GmshSurfaceMeshWidget</receiver>
+   <slot>on_pushButton_OK_clicked()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>300</x>
+     <y>470</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>225</x>
+     <y>250</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>pushButton_Cancel</sender>
+   <signal>clicked()</signal>
+   <receiver>GmshSurfaceMeshWidget</receiver>
+   <slot>on_pushButton_Cancel_clicked()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>370</x>
+     <y>470</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>225</x>
+     <y>250</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BoundarySetWidget</class>
+ <widget class="QWidget" name="BoundarySetWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>310</width>
+    <height>502</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Boundary Set</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupBox_Entity">
+     <property name="title">
+      <string>几何体</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Entity">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Entity">
+        <item>
+         <widget class="QLabel" name="label_Geometry">
+          <property name="text">
+           <string>几何体：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBox_Geometry">
+          <property name="minimumSize">
+           <size>
+            <width>150</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QWidget" name="widget_EntityList" native="true">
+        <layout class="QHBoxLayout" name="horizontalLayout_Selected">
+         <item>
+          <widget class="QLabel" name="label_SelectedEntity">
+           <property name="text">
+            <string>已选几何体(0)</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Select">
+        <item>
+         <widget class="QCheckBox" name="checkBox_SelectAll">
+          <property name="text">
+           <string>全选</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="checkBox_SelectVisible">
+          <property name="text">
+           <string>选择可见项</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_MeshType">
+     <property name="title">
+      <string>网格类型</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_MeshType">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_MeshType">
+        <item>
+         <widget class="QRadioButton" name="radioButton_Tetrahedron">
+          <property name="text">
+           <string>四面体</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="radioButton_Hexahedron">
+          <property name="text">
+           <string>六面体</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Order">
+        <item>
+         <widget class="QLabel" name="label_Order">
+          <property name="text">
+           <string>阶次：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBox_Order">
+          <item>
+           <property name="text">
+            <string>一阶</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>二阶</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupBox_Parameters">
+     <property name="title">
+      <string>参数</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Parameters">
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_Method">
+        <item>
+         <widget class="QLabel" name="label_Method">
+          <property name="text">
+           <string>方法：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBox_Method">
+          <item>
+           <property name="text">
+            <string>Delaunay</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_SizeFactor">
+        <item>
+         <widget class="QLabel" name="label_SizeFactor">
+          <property name="text">
+           <string>尺寸因子：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBox_SizeFactor">
+          <property name="minimum">
+           <double>0.100000000000000</double>
+          </property>
+          <property name="maximum">
+           <double>10.000000000000000</double>
+          </property>
+          <property name="value">
+           <double>1.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_MinSize">
+        <item>
+         <widget class="QLabel" name="label_MinSize">
+          <property name="text">
+           <string>最小单元尺寸：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBox_MinSize">
+          <property name="minimum">
+           <double>0.000000000000000</double>
+          </property>
+          <property name="maximum">
+           <double>100.000000000000000</double>
+          </property>
+          <property name="value">
+           <double>0.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_MaxSize">
+        <item>
+         <widget class="QLabel" name="label_MaxSize">
+          <property name="text">
+           <string>最大单元尺寸：</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="doubleSpinBox_MaxSize">
+          <property name="minimum">
+           <double>0.000000000000000</double>
+          </property>
+          <property name="maximum">
+           <double>1000.000000000000000</double>
+          </property>
+          <property name="value">
+           <double>100.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_Options">
+     <item>
+      <widget class="QCheckBox" name="checkBox_GeometryCleanup">
+       <property name="text">
+        <string>几何清理</string>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QCheckBox" name="checkBox_MeshConnectivity">
+       <property name="text">
+        <string>网格连贯</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_Buttons">
+     <item>
+      <widget class="QPushButton" name="pushButton_LocalDensity">
+       <property name="text">
+        <string>局部密度</string>
+       </property>
+       <property name="autoRepeatDelay">
+        <number>297</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_OK">
+       <property name="text">
+        <string>OK</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_Cancel">
+       <property name="text">
+        <string>Cancel</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

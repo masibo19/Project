@@ -28,6 +28,7 @@
 #include <QStatusBar>
 #include <QLabel>
 
+#pragma execution_character_set("utf-8") 
 
 namespace GUI
 {
@@ -46,7 +47,7 @@ namespace GUI
         _ribbonBar->setRibbonStyle(SARibbonBar::RibbonStyleLooseThreeRow);
         _ribbonBar->setFont(_font);
 
-        setWindowTitle("FastCAE-Flow");
+        setWindowTitle("船舶流体域网格生成工具");
         _ribbonBar->setWindowTitleTextColor(Qt::black);
 
         init();
@@ -100,9 +101,11 @@ namespace GUI
         initHome();
         initGeometry();
         initMesh();
+        initFluid();
         initSetting();
         initResult();
         initHelp();
+		initpost();
     }
 
     void MainWindow::initCentralWidget()
@@ -160,6 +163,10 @@ namespace GUI
         //导入几何文件
         action = createAction(tr("import geometry"), "actionImportGeometry", ":/icons/importGeometry.png");
         action->setShortcut(QCoreApplication::translate("MainWindow", "Ctrl+G", nullptr));
+        fileAppButton->addAction(action);
+
+        //导出几何文件
+        action = createAction(tr("export geometry"), "actionExportGeometry", ":/icons/exportGeometry.png");
         fileAppButton->addAction(action);
 
         //导入网格文件
@@ -266,6 +273,8 @@ namespace GUI
         SARibbonPannel* pannel = gategory->addPannel(tr("Geometry"));
         action = getAction("actionImportGeometry");
         if (action) pannelAddAction(pannel, action, SARibbonPannelItem::Large);
+        action = getAction("actionExportGeometry");
+        if (action) pannelAddAction(pannel, action, SARibbonPannelItem::Large);
 
         pannel = gategory->addPannel(tr("3D model"));
         action = createAction(tr("Create Cube"), "actionGeoCubeCreate", ":/icons/createbox.png", tr("Create Cube"));
@@ -326,6 +335,8 @@ namespace GUI
         pannel = gategory->addPannel(tr("Oper Mesh"));
         action = createAction(tr("Mesh"), "actionMesh", ":/icons/mesh.png", tr("Mesh"));
         pannelAddAction(pannel, action, SARibbonPannelItem::Large);
+        action = createAction(tr("Mesh Generator"), "actionMeshGeneratorSelect", ":/icons/displayedge.png", tr("选择网格划分方法"));
+        pannelAddAction(pannel, action, SARibbonPannelItem::Medium);
         //action = createAction(tr("Extrude"), "action", ":/icons/displayedge.png", tr("Extrude"));
         //pannelAddAction(pannel, action, SARibbonPannelItem::Large);
         //action = createAction(tr("Rotate"), "actionHexMesh", ":/icons/displayedge.png", tr("Rotate"));
@@ -360,6 +371,18 @@ namespace GUI
         action = createAction(tr("License"), "actionLicense", ":/icons/icoR_license.svg", tr("License"));
         pannelAddAction(pannel, action, SARibbonPannelItem::Large);
     }
+
+	void MainWindow::initpost()
+	{
+		QString type = tr("Post");
+		SARibbonCategory* gategory = _ribbonBar->addCategoryPage(type);
+		_ribbonBar->raiseCategory(gategory);
+
+		QAction* action = nullptr;
+		SARibbonPannel* pannel = gategory->addPannel(tr("Post"));
+		action = createAction(tr("ParaView"), "actionParaView", ":/icons/paraview.png", tr("ParaView"));
+		pannelAddAction(pannel, action, SARibbonPannelItem::Large);
+	}
 
     bool MainWindow::changeAction(QAction * action, const QString iconPath, const QString & iconText)
     {
@@ -414,6 +437,22 @@ namespace GUI
     GroupPropertyWidget * MainWindow::getGroupPropertyWidget() const
     {
         return m_GroupPropertyWidget;
+    }
+
+    void MainWindow::initFluid()
+    {
+        QString type = tr("流场");
+        SARibbonCategory* gategory = _ribbonBar->addCategoryPage(type);
+        _ribbonBar->raiseCategory(gategory);
+
+        QAction* action = nullptr;
+        SARibbonPannel* pannel = gategory->addPannel(tr("Fluid"));
+        action = createAction(tr("流场构建"), "actionFluidfield", ":/icons/fulid.png", tr("流场构建"));
+        pannelAddAction(pannel, action, SARibbonPannelItem::Large);
+        action = createAction(tr("边界层设置"), "actionBoundarySet", ":/icons/bc.png", tr("边界层设置"));
+        pannelAddAction(pannel, action, SARibbonPannelItem::Large);
+        action = createAction(tr("网格质量检测"), "actionMeshQuality", ":/icons/mesh.png", tr("网格质量检测"));
+        pannelAddAction(pannel, action, SARibbonPannelItem::Large);
     }
 
 }

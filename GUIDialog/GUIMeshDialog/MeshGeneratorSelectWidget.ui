@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MeshGeneratorSelectWidget</class>
+ <widget class="QWidget" name="MeshGeneratorSelectWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>200</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>网格生成器选择</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QLabel" name="label_Title">
+     <property name="text">
+      <string>选择网格生成器</string>
+     </property>
+     <property name="styleSheet">
+      <string>font-weight: bold; font-size: 14px; margin-bottom: 10px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QRadioButton" name="radioButton_OpenFOAM">
+     <property name="text">
+      <string>OpenFOAM网格生成器</string>
+     </property>
+     <property name="toolTip">
+      <string>使用OpenFOAM的网格生成工具</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QRadioButton" name="radioButton_Gmsh">
+     <property name="text">
+      <string>Gmsh网格生成器</string>
+     </property>
+     <property name="toolTip">
+      <string>使用Gmsh的网格生成工具</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="verticalSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

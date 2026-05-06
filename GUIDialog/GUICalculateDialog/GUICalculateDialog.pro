@@ -15,6 +15,7 @@ win32{
                        ../  \
                        ../../ \
                        ../../Tools/Win64/SARibbon/include/SARibbon-2.0.1/  \
+                       $$PWD/../../Tools/Win64/VTK/include/vtk-9.0/
 
     Release:DESTDIR         = ../../output/bin
     Release:MOC_DIR         = ../../generate/GUICalculateDialog/release/moc
@@ -35,7 +36,15 @@ win32{
         -lFITKInterfaceGeometry \
         -lFITKOFDriver \
         -lFITKEasyParam \
-   
+        -lFITKVTKAlgorithm \
+        -L../../Tools/Win64/VTK/lib/  \
+        -lvtkCommonCore-9.0  \
+        -lvtkCommonDataModel-9.0  \
+        -lvtkCommonExecutionModel-9.0  \
+        -lvtkFiltersVerdict-9.0  \
+        -lvtkFiltersCore-9.0  \
+        -lvtkIOXML-9.0  \
+        -lvtkIOLegacy-9.0
 
 
     Debug:CONFIG            +=  console
@@ -58,7 +67,15 @@ win32{
         -lFITKInterfaceGeometry \
         -lFITKOFDriver \
         -lFITKEasyParam \
-     
+        -lFITKVTKAlgorithm \
+        -L../../Tools/Win64/VTK/libd/  \
+        -lvtkCommonCore-9.0d  \
+        -lvtkCommonDataModel-9.0d  \
+        -lvtkCommonExecutionModel-9.0d  \
+        -lvtkFiltersVerdict-9.0d  \
+        -lvtkFiltersCore-9.0d  \
+        -lvtkIOXML-9.0d  \
+        -lvtkIOLegacy-9.0d 
 
 
     message("Windows GUICalculateDialog generated")
