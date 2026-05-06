@@ -1,0 +1,8 @@
+﻿LINK : fatal error LNK1181: 无法打开输入文件“OperatorsModel.lib” [C:\FastCAE\APPFlow\FlowApp\FlowApp.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GUICalculateDialog.lib” [C:\FastCAE\APPFlow\GUIFrame\GUIFrame.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GUIFrame.lib” [C:\FastCAE\APPFlow\GUIDialog\GUIGeometryDialog\GUIGeometryDialog.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GUIFrame.lib” [C:\FastCAE\APPFlow\GUIDialog\GUIMeshDialog\GUIMeshDialog.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GUIFrame.lib” [C:\FastCAE\APPFlow\GUIDialog\GUICalculateDialog\GUICalculateDialog.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GUIFrame.lib” [C:\FastCAE\APPFlow\GraphDataProvider\GraphDataProvider.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GUIFrame.lib” [C:\FastCAE\APPFlow\OperatorsModel\OperatorsModel.vcxproj]
+LINK : fatal error LNK1181: 无法打开输入文件“GraphDataProvider.lib” [C:\FastCAE\APPFlow\OperatorsGUI\OperatorsGUI.vcxproj]
